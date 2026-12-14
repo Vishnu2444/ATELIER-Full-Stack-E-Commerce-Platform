@@ -1,0 +1,802 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier — Tactile Catalog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'polar-night': '#2E3440',
+        'frost-white': '#ECEFF4',
+        'lemon': '#F5D338',
+        'lemon-glow': '#FFE168',
+        'lemon-deep': '#3A3000',
+        'mint': '#64DFC0',
+        'mint-glow': '#99F6DC',
+        'mint-deep': '#04382B',
+        'polar-night-deep': '#161C27',
+        'polar-night-mid': '#414753',
+        'frost-white-pure': '#FFFFFF',
+        'frost-white-dim': '#D7DADF',
+        'ice-glow': '#E0F7FF',
+        'sky-glass': '#BAE6FD',
+        'cyan-glass': '#67E8F9',
+        'azure-rich': '#0369A1',
+        'cobalt-ribbon': '#1D4ED8',
+        'azure-deep': '#063B59',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#191F2A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E3440',
+        'light-on-primary-container': '#ECEFF4',
+        'light-secondary': '#6F5D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5D338',
+        'light-on-secondary-container': '#221B00',
+        'light-surface': '#ECEFF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F9',
+        'light-surface-container': '#E5E8ED',
+        'light-surface-container-high': '#D7DADF',
+        'light-on-surface': '#181C20',
+        'light-on-surface-variant': '#45474C',
+        'light-outline': '#76777C',
+        'light-outline-variant': '#C6C6CC',
+        'dark-primary': '#C1C6D6',
+        'dark-on-primary': '#161C27',
+        'dark-primary-container': '#2E3440',
+        'dark-on-primary-container': '#ECEFF4',
+        'dark-secondary': '#E6C528',
+        'dark-on-secondary': '#221B00',
+        'dark-secondary-container': '#544600',
+        'dark-on-secondary-container': '#FFE168',
+        'dark-surface': '#161C27',
+        'dark-surface-container-lowest': '#101417',
+        'dark-surface-container-low': '#1E242E',
+        'dark-surface-container': '#2B313C',
+        'dark-surface-container-high': '#363D4A',
+        'dark-on-surface': '#ECEFF4',
+        'dark-on-surface-variant': '#C1C6D6',
+        'dark-outline': '#8F9096',
+        'dark-outline-variant': '#45474C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'toggle-snap': '220ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'toggle-snap': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'toggle-snap': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Liquid Glass + Skeuomorphic tactile surface treatments */
+    .skeuo-chassis {
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.65),
+        inset 0 -2px 0 rgba(6, 59, 89, 0.08),
+        0 18px 40px -12px rgba(6, 59, 89, 0.22);
+    }
+    html.dark .skeuo-chassis {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+        inset 1px 0 0 rgba(255, 255, 255, 0.08),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+        0 18px 40px -10px rgba(0, 0, 0, 0.75);
+    }
+    .skeuo-card {
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.6),
+        inset 0 -2px 0 rgba(6, 59, 89, 0.07),
+        0 12px 28px -8px rgba(6, 59, 89, 0.18);
+    }
+    html.dark .skeuo-card {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
+        inset 1px 0 0 rgba(255, 255, 255, 0.07),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+        0 10px 24px -6px rgba(0, 0, 0, 0.65);
+    }
+    .skeuo-well {
+      box-shadow:
+        inset 0 2px 6px rgba(6, 59, 89, 0.12),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+    }
+    html.dark .skeuo-well {
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .skeuo-btn-cyan {
+      backdrop-filter: blur(12px) saturate(155%);
+      -webkit-backdrop-filter: blur(12px) saturate(155%);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -2px 0 rgba(6, 59, 89, 0.22),
+        0 4px 14px -2px rgba(3, 105, 161, 0.28);
+    }
+    .skeuo-btn-cyan:active {
+      box-shadow: inset 0 2px 4px rgba(6, 59, 89, 0.35);
+      transform: translateY(1px);
+    }
+    .skeuo-btn-cobalt {
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -2px 0 rgba(6, 59, 89, 0.35),
+        0 4px 14px -2px rgba(29, 78, 216, 0.32);
+    }
+    .skeuo-btn-cobalt:active {
+      box-shadow: inset 0 2px 4px rgba(6, 59, 89, 0.45);
+      transform: translateY(1px);
+    }
+    .skeuo-btn-surface {
+      backdrop-filter: blur(12px) saturate(145%);
+      -webkit-backdrop-filter: blur(12px) saturate(145%);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -2px 0 rgba(6, 59, 89, 0.1),
+        0 3px 10px -2px rgba(6, 59, 89, 0.15);
+    }
+    html.dark .skeuo-btn-surface {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+        0 3px 10px -2px rgba(0, 0, 0, 0.55);
+    }
+    .skeuo-btn-surface:active {
+      box-shadow: inset 0 2px 4px rgba(6, 59, 89, 0.22);
+      transform: translateY(1px);
+    }
+    .skeuo-toggle-track {
+      box-shadow:
+        inset 0 3px 6px rgba(6, 59, 89, 0.2),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.8),
+        0 1px 2px rgba(6, 59, 89, 0.12);
+    }
+    html.dark .skeuo-toggle-track {
+      box-shadow:
+        inset 0 3px 7px rgba(0, 0, 0, 0.7),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .skeuo-toggle-puck {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(6, 59, 89, 0.18),
+        0 3px 6px rgba(6, 59, 89, 0.25);
+    }
+    html.dark .skeuo-toggle-puck {
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.6),
+        0 3px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    @keyframes bgDrift {
+      0%, 100% {
+        transform: scale(1.06) translate3d(0px, 0px, 0);
+      }
+      50% {
+        transform: scale(1.1) translate3d(-14px, -10px, 0);
+      }
+    }
+    .dynamic-bg-motion {
+      animation: bgDrift 22s ease-in-out infinite;
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dynamic-bg-motion {
+        animation: none;
+        transform: scale(1.04);
+      }
+    }
+  </style>
+</head>
+<body class="font-body text-light-on-surface dark:text-dark-on-surface bg-light-surface dark:bg-polar-night-deep">
+  <!-- Dynamic Futuristic Glass E-Commerce Background -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <div id="dynamic-bg-parallax" class="w-full h-full transition-transform duration-surface-enter ease-out">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9ZmJ34AuT307cIOxLpqQHTmu010h_3eSic9B_UrFjfIPRxQkgbkvTCcanTadMuZdyW5Bb9jZqDl8R4kVd27aYR0_XtDRSvfBIO6WP3GJswD90IEr8kX5Uaje50TVcsnGSngp3V9VuVk2nEVs2JgXyG_XiaexbRWqTC5_YTmNBK0epwZHfIYQJsolzGuoDS0KsSsz-rUX70-HRjLUEZbWqK_znMrrxoZwJD_JEesLl2cCrFu5BryYN_YA" alt class="dynamic-bg-motion w-full h-full object-cover object-center opacity-95 dark:opacity-45">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-br from-frost-white/30 via-ice-glow/20 to-sky-glass/15 dark:from-polar-night-deep/75 dark:via-polar-night-deep/75 dark:to-polar-night-deep/75 transition-colors duration-surface-enter"></div>
+  </div>
+
+  <!-- Root page shell -->
+  <div class="min-h-[1024px] w-full relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Sticky Machined Header -->
+      <header class="sticky top-0 z-30 w-full bg-frost-white-pure/90 dark:bg-polar-night/80 bg-gradient-to-r from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/60 dark:from-polar-night/85 dark:via-dark-surface-container/80 dark:to-polar-night-deep/85 border-b border-frost-white-pure/80 dark:border-dark-outline-variant skeuo-card">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+
+          <!-- Brand + Primary Nav -->
+          <div class="flex items-center gap-gutter-xl">
+            <a href="#top" class="flex items-center gap-gutter-sm group">
+              <span class="skeuo-btn-cobalt w-9 h-9 rounded-sm bg-gradient-to-br from-cobalt-ribbon to-azure-rich text-frost-white-pure flex items-center justify-center font-headline text-title-lg border border-frost-white-pure/30">
+                <span data-design-text-token="title-lg">A</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-widest text-azure-deep dark:text-dark-on-surface">ATELIER</span>
+            </a>
+
+            <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+              <a href="#catalog" class="font-label text-label-lg text-azure-deep dark:text-cyan-glass border-b-2 border-cobalt-ribbon dark:border-cyan-glass pb-gutter-xs">
+                <span data-design-text-token="label-lg">Catalog</span>
+              </a>
+              <a href="#orders" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-azure-deep dark:hover:text-dark-on-surface pb-gutter-xs">
+                <span data-design-text-token="label-lg">Orders</span>
+              </a>
+            </nav>
+          </div>
+
+          <!-- Recessed Search Bar -->
+          <div class="flex-1 max-w-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="block w-full">
+              <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Search catalog</span>
+              <div class="skeuo-well flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-frost-white-pure/70 dark:bg-dark-surface-container-lowest/80 border border-frost-white-pure/90 dark:border-dark-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-azure-rich dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+                <input id="catalog-search" type="search" placeholder="Search objects, SKUs, categories..." class="w-full bg-transparent border-0 p-0 text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:ring-0">
+              </div>
+            </label>
+          </div>
+
+          <!-- Right Controls: Unique Dark Mode Toggle + Sign In + Bag -->
+          <div class="flex items-center gap-gutter-md">
+            <!-- Unique Mechanical Dark Mode Toggle Button -->
+            <div class="flex items-center gap-gutter-sm">
+              <span id="mode-readout" data-design-text-token="label-sm" class="font-mono text-label-sm text-azure-rich dark:text-cyan-glass hidden xl:inline">FROST</span>
+              <!-- COMPONENT: toggle-standard -->
+              <button id="theme-toggle" data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="false" aria-label="Toggle Polar Night dark mode" class="skeuo-toggle-track relative inline-flex items-center justify-between w-24 h-10 p-gutter-xs rounded-full bg-sky-glass/50 dark:bg-dark-surface-container-lowest border border-frost-white-pure/90 dark:border-dark-outline-variant transition-colors duration-toggle-snap ease-toggle-snap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-ribbon">
+                <span class="flex items-center justify-center w-8 h-8 text-azure-deep dark:text-dark-on-surface-variant" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">light_mode</span>
+                </span>
+                <span class="flex items-center justify-center w-8 h-8 text-azure-rich dark:text-cyan-glass" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">dark_mode</span>
+                </span>
+                <span class="skeuo-toggle-puck absolute left-1 top-1 w-10 h-8 rounded-full bg-gradient-to-b from-frost-white-pure to-ice-glow dark:from-polar-night-mid dark:to-polar-night dark:translate-x-12 flex items-center justify-center gap-gutter-xs transition-transform duration-toggle-snap ease-toggle-snap border border-frost-white-pure dark:border-dark-outline-variant">
+                  <span class="w-2 h-2 rounded-full bg-cobalt-ribbon dark:bg-cyan-glass"></span>
+                  <span class="w-0.5 h-3 rounded-full bg-sky-glass dark:bg-dark-outline"></span>
+                  <span class="w-0.5 h-3 rounded-full bg-sky-glass dark:bg-dark-outline"></span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Sign In Button -->
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="skeuo-btn-surface inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-frost-white-pure/80 dark:bg-dark-surface-container/85 bg-gradient-to-b from-frost-white-pure/90 to-ice-glow/75 dark:from-dark-surface-container-high/90 dark:to-dark-surface-container/85 text-azure-deep dark:text-dark-on-surface border border-frost-white-pure dark:border-dark-outline-variant font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg">Sign In</span>
+            </button>
+
+            <!-- Bag Button -->
+            <button id="bag-button" type="button" class="skeuo-btn-surface inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-frost-white-pure/80 dark:bg-dark-surface-container/85 bg-gradient-to-b from-frost-white-pure/90 to-ice-glow/75 dark:from-dark-surface-container-high/90 dark:to-dark-surface-container/85 text-azure-deep dark:text-dark-on-surface border border-frost-white-pure dark:border-dark-outline-variant font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Bag</span>
+              <span id="bag-count" data-design-text-token="mono-md" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-cobalt-ribbon to-azure-rich text-frost-white-pure font-mono text-mono-md tabular-nums leading-none">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Storefront Content -->
+      <main id="top" class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Hero Chassis Panel -->
+        <section class="skeuo-chassis rounded-xl bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-br from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/60 dark:from-polar-night-mid/75 dark:via-polar-night/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-gradient-to-r from-cobalt-ribbon to-azure-rich text-frost-white-pure skeuo-btn-cobalt">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-widest">Winter Collection 2026</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-balance text-azure-deep dark:text-dark-on-surface">
+              Objects engineered for calm, tactile workspaces.
+            </h1>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty max-w-prose text-light-on-surface dark:text-dark-on-surface-variant">
+              Precision audio, anodized desk instruments, and warm kitchen tools crafted in small batches with transparent inventory and fast dispatch.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#catalog" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="skeuo-btn-cyan inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-gradient-to-r from-cyan-glass via-sky-glass to-ice-glow text-azure-deep border border-frost-white-pure/90 font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+                <span data-design-text-token="label-lg">Browse Catalog</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="skeuo-btn-cobalt inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-gradient-to-r from-cobalt-ribbon to-azure-rich text-frost-white-pure border border-frost-white-pure/30 font-label text-label-lg transition-transform duration-press ease-press hover:brightness-110">
+                <span data-design-text-token="label-lg">Track Orders</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2x2 Recessed Stat Wells -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-gutter-md">
+            <div class="skeuo-well rounded-lg bg-frost-white-pure/80 dark:bg-dark-surface-container-low/65 bg-gradient-to-br from-frost-white-pure/90 to-ice-glow/55 dark:from-dark-surface-container-low/70 dark:to-dark-surface-container-lowest/65 border border-frost-white-pure/85 dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md tabular-nums text-azure-deep dark:text-cyan-glass">12</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-cobalt-ribbon to-cyan-glass"></span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Curated SKUs</span>
+            </div>
+
+            <div class="skeuo-well rounded-lg bg-frost-white-pure/80 dark:bg-dark-surface-container-low/65 bg-gradient-to-br from-frost-white-pure/90 to-ice-glow/55 dark:from-dark-surface-container-low/70 dark:to-dark-surface-container-lowest/65 border border-frost-white-pure/85 dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md tabular-nums text-azure-deep dark:text-cyan-glass">4</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-cyan-glass to-cobalt-ribbon"></span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Design Categories</span>
+            </div>
+
+            <div class="skeuo-well rounded-lg bg-frost-white-pure/80 dark:bg-dark-surface-container-low/65 bg-gradient-to-br from-frost-white-pure/90 to-ice-glow/55 dark:from-dark-surface-container-low/70 dark:to-dark-surface-container-lowest/65 border border-frost-white-pure/85 dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md tabular-nums text-azure-deep dark:text-cyan-glass">24h</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-cyan-glass to-cobalt-ribbon"></span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Studio Dispatch</span>
+            </div>
+
+            <div class="skeuo-well rounded-lg bg-frost-white-pure/80 dark:bg-dark-surface-container-low/65 bg-gradient-to-br from-frost-white-pure/90 to-ice-glow/55 dark:from-dark-surface-container-low/70 dark:to-dark-surface-container-lowest/65 border border-frost-white-pure/85 dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md text-azure-deep dark:text-cyan-glass">Free</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-cobalt-ribbon to-cyan-glass"></span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Shipping Over $150</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Catalog Workspace: Sidebar + Product Grid -->
+        <section id="catalog" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Category Chassis -->
+          <aside class="lg:col-span-3 skeuo-chassis rounded-lg bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-b from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/55 dark:from-polar-night/75 dark:via-dark-surface-container/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-widest text-azure-rich dark:text-dark-on-surface-variant">Categories</h2>
+            <div class="flex flex-col gap-gutter-xs" role="group" aria-label="Filter by category">
+              <button type="button" data-category="all" class="cat-btn skeuo-btn-cyan flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-gradient-to-r from-cyan-glass via-sky-glass to-ice-glow text-azure-deep font-label text-label-lg">
+                <span data-design-text-token="label-lg">All Objects</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">12</span>
+              </button>
+              <button type="button" data-category="Audio &amp; Tech" class="cat-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-transparent text-light-on-surface dark:text-dark-on-surface-variant hover:bg-frost-white-pure/50 dark:hover:bg-dark-surface-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">Audio &amp; Tech</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">2</span>
+              </button>
+              <button type="button" data-category="Workspace" class="cat-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-transparent text-light-on-surface dark:text-dark-on-surface-variant hover:bg-frost-white-pure/50 dark:hover:bg-dark-surface-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">Workspace</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">2</span>
+              </button>
+              <button type="button" data-category="Kitchen &amp; Brew" class="cat-btn flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-transparent text-light-on-surface dark:text-dark-on-surface-variant hover:bg-frost-white-pure/50 dark:hover:bg-dark-surface-container font-label text-label-lg">
+                <span data-design-text-token="label-lg">Kitchen &amp; Brew</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">2</span>
+              </button>
+            </div>
+
+            <div class="border-t border-sky-glass/60 dark:border-dark-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-widest text-azure-rich dark:text-dark-on-surface-variant">Filters</h2>
+                <button id="reset-filters-btn" type="button" class="font-label text-body-sm text-azure-rich dark:text-cyan-glass hover:text-azure-deep dark:hover:text-sky-glass">
+                  <span data-design-text-token="body-sm">Reset</span>
+                </button>
+              </div>
+
+              <!-- Price Range Filter -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface-variant">Price Range</span>
+                <div class="grid grid-cols-2 gap-gutter-xs" role="group" aria-label="Filter by price range">
+                  <button type="button" data-price-range="all" class="price-btn skeuo-btn-cobalt px-gutter-sm py-gutter-xs rounded-sm bg-gradient-to-r from-cobalt-ribbon to-azure-rich text-frost-white-pure font-label text-body-sm text-center">
+                    <span data-design-text-token="body-sm">All Prices</span>
+                  </button>
+                  <button type="button" data-price-range="under-150" class="price-btn skeuo-well px-gutter-sm py-gutter-xs rounded-sm bg-frost-white-pure/60 dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface-variant font-label text-body-sm text-center">
+                    <span data-design-text-token="body-sm">Under $150</span>
+                  </button>
+                  <button type="button" data-price-range="150-250" class="price-btn skeuo-well px-gutter-sm py-gutter-xs rounded-sm bg-frost-white-pure/60 dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface-variant font-label text-body-sm text-center">
+                    <span data-design-text-token="body-sm">$150–$250</span>
+                  </button>
+                  <button type="button" data-price-range="250-plus" class="price-btn skeuo-well px-gutter-sm py-gutter-xs rounded-sm bg-frost-white-pure/60 dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface-variant font-label text-body-sm text-center">
+                    <span data-design-text-token="body-sm">$250+</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Availability & Dispatch Filter -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface-variant">Dispatch &amp; Status</span>
+                <label class="skeuo-well flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-frost-white-pure/60 dark:bg-dark-surface-container-lowest border border-frost-white-pure/85 dark:border-dark-outline-variant cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Featured Only</span>
+                  <input id="filter-featured" type="checkbox" class="rounded-sm border-azure-rich/40 dark:border-dark-outline text-cobalt-ribbon dark:text-cyan-glass focus:ring-cyan-glass">
+                </label>
+                <label class="skeuo-well flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-frost-white-pure/60 dark:bg-dark-surface-container-lowest border border-frost-white-pure/85 dark:border-dark-outline-variant cursor-pointer">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Free Shipping ($150+)</span>
+                  <input id="filter-free-ship" type="checkbox" class="rounded-sm border-azure-rich/40 dark:border-dark-outline text-cobalt-ribbon dark:text-cyan-glass focus:ring-cyan-glass">
+                </label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Product Grid -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+            <!-- Filter Summary Bar -->
+            <div class="skeuo-card rounded-lg bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-r from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/55 dark:from-polar-night/75 dark:via-dark-surface-container/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <p id="catalog-count" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface-variant">
+                Showing <span class="font-mono tabular-nums font-semibold text-azure-deep dark:text-dark-on-surface">6</span> of <span class="font-mono tabular-nums font-semibold text-azure-deep dark:text-dark-on-surface">12</span> objects
+              </p>
+              <div class="flex items-center gap-gutter-sm">
+                <label for="sort-select" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Sort by</label>
+                <select id="sort-select" class="skeuo-well rounded-md bg-frost-white-pure/75 dark:bg-dark-surface-container-lowest border border-frost-white-pure/90 dark:border-dark-outline-variant text-azure-deep dark:text-dark-on-surface font-label text-label-lg px-gutter-md py-gutter-xs focus:ring-2 focus:ring-cyan-glass">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 3-Column Product Cards -->
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+              <!-- Card 1 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Audio &amp; Tech" data-title="Monolith Studio Monitor" class="product-card skeuo-card h-full rounded-lg bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-br from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/55 dark:from-polar-night/75 dark:via-dark-surface-container/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-deep dark:text-dark-on-surface-variant font-label text-label-sm">Audio &amp; Tech</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-cobalt-ribbon to-azure-rich text-frost-white-pure font-label text-label-sm">Featured</span>
+                  </header>
+                  <div class="skeuo-well rounded-md bg-frost-white-pure/80 dark:bg-dark-surface-container-lowest/60 bg-gradient-to-br from-frost-white-pure/90 via-ice-glow/55 to-sky-glass/35 dark:from-dark-surface-container-lowest/65 dark:via-dark-surface/60 dark:to-polar-night/65 h-40 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-display-lg text-azure-rich dark:text-cyan-glass" aria-hidden="true">speaker</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-azure-deep dark:text-dark-on-surface">Monolith Studio Monitor</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Anodized aluminum chassis with calibrated acoustic chamber.</p>
+                  </div>
+                </div>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-azure-deep dark:text-dark-on-surface">$280.00</span>
+                  <button type="button" class="add-bag-btn skeuo-btn-cyan px-gutter-md py-gutter-xs rounded-sm bg-gradient-to-r from-cyan-glass via-sky-glass to-ice-glow text-azure-deep font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+                    <span data-design-text-token="label-lg">Add to Bag</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 2 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Workspace" data-title="Machined Desk Valet" class="product-card skeuo-card h-full rounded-lg bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-br from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/55 dark:from-polar-night/75 dark:via-dark-surface-container/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-deep dark:text-dark-on-surface-variant font-label text-label-sm">Workspace</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-cobalt-ribbon to-azure-rich text-frost-white-pure font-label text-label-sm">Featured</span>
+                  </header>
+                  <div class="skeuo-well rounded-md bg-frost-white-pure/80 dark:bg-dark-surface-container-lowest/60 bg-gradient-to-br from-frost-white-pure/90 via-ice-glow/55 to-sky-glass/35 dark:from-dark-surface-container-lowest/65 dark:via-dark-surface/60 dark:to-polar-night/65 h-40 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-display-lg text-azure-rich dark:text-cyan-glass" aria-hidden="true">desk</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-azure-deep dark:text-dark-on-surface">Machined Desk Valet</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Milled slate tray with felt-lined instrument channels.</p>
+                  </div>
+                </div>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-azure-deep dark:text-dark-on-surface">$145.00</span>
+                  <button type="button" class="add-bag-btn skeuo-btn-cyan px-gutter-md py-gutter-xs rounded-sm bg-gradient-to-r from-cyan-glass via-sky-glass to-ice-glow text-azure-deep font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+                    <span data-design-text-token="label-lg">Add to Bag</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 3 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Kitchen &amp; Brew" data-title="Tactile Pour-Over Kettle" class="product-card skeuo-card h-full rounded-lg bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-br from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/55 dark:from-polar-night/75 dark:via-dark-surface-container/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-deep dark:text-dark-on-surface-variant font-label text-label-sm">Kitchen &amp; Brew</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-cobalt-ribbon to-azure-rich text-frost-white-pure font-label text-label-sm">Featured</span>
+                  </header>
+                  <div class="skeuo-well rounded-md bg-frost-white-pure/80 dark:bg-dark-surface-container-lowest/60 bg-gradient-to-br from-frost-white-pure/90 via-ice-glow/55 to-sky-glass/35 dark:from-dark-surface-container-lowest/65 dark:via-dark-surface/60 dark:to-polar-night/65 h-40 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-display-lg text-azure-rich dark:text-cyan-glass" aria-hidden="true">coffee_maker</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-azure-deep dark:text-dark-on-surface">Tactile Pour-Over Kettle</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Precision gooseneck spout with knurled rotary dial base.</p>
+                  </div>
+                </div>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-azure-deep dark:text-dark-on-surface">$195.00</span>
+                  <button type="button" class="add-bag-btn skeuo-btn-cyan px-gutter-md py-gutter-xs rounded-sm bg-gradient-to-r from-cyan-glass via-sky-glass to-ice-glow text-azure-deep font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+                    <span data-design-text-token="label-lg">Add to Bag</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 4 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Audio &amp; Tech" data-title="Rotary DAC Amplifier" class="product-card skeuo-card h-full rounded-lg bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-br from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/55 dark:from-polar-night/75 dark:via-dark-surface-container/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-deep dark:text-dark-on-surface-variant font-label text-label-sm">Audio &amp; Tech</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-rich dark:text-dark-on-surface-variant font-mono text-label-sm">SKU-04</span>
+                  </header>
+                  <div class="skeuo-well rounded-md bg-frost-white-pure/80 dark:bg-dark-surface-container-lowest/60 bg-gradient-to-br from-frost-white-pure/90 via-ice-glow/55 to-sky-glass/35 dark:from-dark-surface-container-lowest/65 dark:via-dark-surface/60 dark:to-polar-night/65 h-40 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-display-lg text-azure-rich dark:text-cyan-glass" aria-hidden="true">tune</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-azure-deep dark:text-dark-on-surface">Rotary DAC Amplifier</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Weighted brass volume wheel with balanced 4.4mm output.</p>
+                  </div>
+                </div>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-azure-deep dark:text-dark-on-surface">$320.00</span>
+                  <button type="button" class="add-bag-btn skeuo-btn-cyan px-gutter-md py-gutter-xs rounded-sm bg-gradient-to-r from-cyan-glass via-sky-glass to-ice-glow text-azure-deep font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+                    <span data-design-text-token="label-lg">Add to Bag</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 5 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Workspace" data-title="Mechanical Keyset Deck" class="product-card skeuo-card h-full rounded-lg bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-br from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/55 dark:from-polar-night/75 dark:via-dark-surface-container/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-deep dark:text-dark-on-surface-variant font-label text-label-sm">Workspace</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-rich dark:text-dark-on-surface-variant font-mono text-label-sm">SKU-08</span>
+                  </header>
+                  <div class="skeuo-well rounded-md bg-frost-white-pure/80 dark:bg-dark-surface-container-lowest/60 bg-gradient-to-br from-frost-white-pure/90 via-ice-glow/55 to-sky-glass/35 dark:from-dark-surface-container-lowest/65 dark:via-dark-surface/60 dark:to-polar-night/65 h-40 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-display-lg text-azure-rich dark:text-cyan-glass" aria-hidden="true">keyboard</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-azure-deep dark:text-dark-on-surface">Mechanical Keyset Deck</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Gasket-mounted 65% aluminum frame with PBT frost caps.</p>
+                  </div>
+                </div>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-azure-deep dark:text-dark-on-surface">$240.00</span>
+                  <button type="button" class="add-bag-btn skeuo-btn-cyan px-gutter-md py-gutter-xs rounded-sm bg-gradient-to-r from-cyan-glass via-sky-glass to-ice-glow text-azure-deep font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+                    <span data-design-text-token="label-lg">Add to Bag</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Card 6 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Kitchen &amp; Brew" data-title="Ceramic Espresso Vessel" class="product-card skeuo-card h-full rounded-lg bg-frost-white-pure/90 dark:bg-polar-night/75 bg-gradient-to-br from-frost-white-pure/95 via-frost-white-pure/85 to-ice-glow/55 dark:from-polar-night/75 dark:via-dark-surface-container/70 dark:to-polar-night-deep/75 border border-frost-white-pure/90 dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-deep dark:text-dark-on-surface-variant font-label text-label-sm">Kitchen &amp; Brew</span>
+                    <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-gradient-to-r from-frost-white-pure/85 to-ice-glow/85 dark:from-dark-surface-container-high dark:to-dark-surface-container text-azure-rich dark:text-dark-on-surface-variant font-mono text-label-sm">SKU-11</span>
+                  </header>
+                  <div class="skeuo-well rounded-md bg-frost-white-pure/80 dark:bg-dark-surface-container-lowest/60 bg-gradient-to-br from-frost-white-pure/90 via-ice-glow/55 to-sky-glass/35 dark:from-dark-surface-container-lowest/65 dark:via-dark-surface/60 dark:to-polar-night/65 h-40 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-display-lg text-azure-rich dark:text-cyan-glass" aria-hidden="true">local_cafe</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-azure-deep dark:text-dark-on-surface">Ceramic Espresso Vessel</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface-variant">Double-walled stoneware set glazed in matte frost white.</p>
+                  </div>
+                </div>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-azure-deep dark:text-dark-on-surface">$68.00</span>
+                  <button type="button" class="add-bag-btn skeuo-btn-cyan px-gutter-md py-gutter-xs rounded-sm bg-gradient-to-r from-cyan-glass via-sky-glass to-ice-glow text-azure-deep font-label text-label-lg transition-transform duration-press ease-press hover:brightness-105">
+                    <span data-design-text-token="label-lg">Add to Bag</span>
+                  </button>
+                </footer>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const readout = document.getElementById('mode-readout');
+      const bagCountEl = document.getElementById('bag-count');
+      const searchInput = document.getElementById('catalog-search');
+      const catButtons = document.querySelectorAll('.cat-btn');
+      const cards = document.querySelectorAll('.product-card');
+      const countEl = document.getElementById('catalog-count');
+
+      let bagCount = 0;
+      let activeCategory = 'all';
+      let activePriceRange = 'all';
+      const priceButtons = document.querySelectorAll('.price-btn');
+      const featuredCheckbox = document.getElementById('filter-featured');
+      const freeShipCheckbox = document.getElementById('filter-free-ship');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          toggle.setAttribute('aria-checked', String(isDark));
+          if (readout) {
+            readout.textContent = isDark ? 'POLAR' : 'FROST';
+          }
+        });
+      }
+
+      document.querySelectorAll('.add-bag-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bagCount += 1;
+          if (bagCountEl) {
+            bagCountEl.textContent = String(bagCount);
+          }
+        });
+      });
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const onlyFeatured = !!(featuredCheckbox && featuredCheckbox.checked);
+        const onlyFreeShip = !!(freeShipCheckbox && freeShipCheckbox.checked);
+        let visible = 0;
+        cards.forEach(function (card) {
+          const cat = card.getAttribute('data-category') || '';
+          const title = (card.getAttribute('data-title') || '').toLowerCase();
+          const priceText = (card.querySelector('footer span') ? card.querySelector('footer span').textContent : '0') || '0';
+          const price = parseFloat(priceText.replace(/[^0-9.]/g, '')) || 0;
+          const isFeatured = (card.textContent || '').indexOf('Featured') !== -1;
+
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const matchesQuery = !query || title.includes(query) || cat.toLowerCase().includes(query);
+          const matchesPrice =
+            activePriceRange === 'all' ||
+            (activePriceRange === 'under-150' && price < 150) ||
+            (activePriceRange === '150-250' && price >= 150 && price <= 250) ||
+            (activePriceRange === '250-plus' && price > 250);
+          const matchesFeatured = !onlyFeatured || isFeatured;
+          const matchesFreeShip = !onlyFreeShip || price >= 150;
+
+          const show = matchesCat && matchesQuery && matchesPrice && matchesFeatured && matchesFreeShip;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        if (countEl) {
+          countEl.innerHTML = 'Showing <span class="font-mono tabular-nums font-semibold text-azure-deep dark:text-dark-on-surface">' + visible + '</span> of <span class="font-mono tabular-nums font-semibold text-azure-deep dark:text-dark-on-surface">12</span> objects';
+        }
+      }
+
+      catButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCategory = btn.getAttribute('data-category') || 'all';
+          catButtons.forEach(function (b) {
+            b.classList.remove('bg-gradient-to-r', 'from-cyan-glass', 'via-sky-glass', 'to-ice-glow', 'text-azure-deep', 'skeuo-btn-cyan');
+            b.classList.add('bg-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          btn.classList.add('bg-gradient-to-r', 'from-cyan-glass', 'via-sky-glass', 'to-ice-glow', 'text-azure-deep', 'skeuo-btn-cyan');
+          btn.classList.remove('bg-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          applyFilters();
+        });
+      });
+
+      priceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePriceRange = btn.getAttribute('data-price-range') || 'all';
+          priceButtons.forEach(function (b) {
+            b.classList.remove('bg-gradient-to-r', 'from-cobalt-ribbon', 'to-azure-rich', 'text-frost-white-pure', 'skeuo-btn-cobalt');
+            b.classList.add('skeuo-well', 'bg-frost-white-pure/60', 'dark:bg-dark-surface-container-lowest', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          btn.classList.add('bg-gradient-to-r', 'from-cobalt-ribbon', 'to-azure-rich', 'text-frost-white-pure', 'skeuo-btn-cobalt');
+          btn.classList.remove('skeuo-well', 'bg-frost-white-pure/60', 'dark:bg-dark-surface-container-lowest', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          applyFilters();
+        });
+      });
+
+      if (featuredCheckbox) featuredCheckbox.addEventListener('change', applyFilters);
+      if (freeShipCheckbox) freeShipCheckbox.addEventListener('change', applyFilters);
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeCategory = 'all';
+          activePriceRange = 'all';
+          if (searchInput) searchInput.value = '';
+          if (featuredCheckbox) featuredCheckbox.checked = false;
+          if (freeShipCheckbox) freeShipCheckbox.checked = false;
+          catButtons.forEach(function (b, i) {
+            b.classList.toggle('bg-gradient-to-r', i === 0);
+            b.classList.toggle('from-cyan-glass', i === 0);
+            b.classList.toggle('via-sky-glass', i === 0);
+            b.classList.toggle('to-ice-glow', i === 0);
+            b.classList.toggle('text-azure-deep', i === 0);
+            b.classList.toggle('skeuo-btn-cyan', i === 0);
+            b.classList.toggle('bg-transparent', i !== 0);
+          });
+          priceButtons.forEach(function (b, i) {
+            b.classList.toggle('bg-gradient-to-r', i === 0);
+            b.classList.toggle('from-cobalt-ribbon', i === 0);
+            b.classList.toggle('to-azure-rich', i === 0);
+            b.classList.toggle('text-frost-white-pure', i === 0);
+            b.classList.toggle('skeuo-btn-cobalt', i === 0);
+            b.classList.toggle('skeuo-well', i !== 0);
+          });
+          applyFilters();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      const parallaxLayer = document.getElementById('dynamic-bg-parallax');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (parallaxLayer && !prefersReducedMotion) {
+        window.addEventListener('mousemove', function (e) {
+          const nx = (e.clientX / window.innerWidth - 0.5) * -18;
+          const ny = (e.clientY / window.innerHeight - 0.5) * -14;
+          parallaxLayer.style.transform = 'translate3d(' + nx.toFixed(1) + 'px, ' + ny.toFixed(1) + 'px, 0)';
+        }, { passive: true });
+      }
+    })();
+  </script>
+
+</body></html>
